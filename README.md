@@ -69,8 +69,33 @@ stateDiagram-v2
 
 Үр дүн ([`results/mvn-test-B.txt`](results/mvn-test-B.txt)):
 
-```text
+```
 Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
 ```
 
 Улаан болсон тест: `ready_turnCrank_lastOne_goesToSoldOut` (№8) — `hasCoin` assert: `expected: <false> but was: <true>`.
+
+## Хэсэг C: Мини bounded model checker
+
+Checker: [`ExplorerTest.java`](src/test/java/mn/edu/must/sqat/ExplorerTest.java)
+
+Гаралт ([`results/checker-bug.txt`](results/checker-bug.txt)):
+
+```
+=== Bounded model checker: гүн 0..5, эхний бохь [0, 1, 3] ===
+Гүн 0: шалгасан 3, зөрчилтэй 0
+Гүн 1: шалгасан 12, зөрчилтэй 0
+Гүн 2: шалгасан 48, зөрчилтэй 1
+Гүн 3: шалгасан 192, зөрчилтэй 7
+Гүн 4: шалгасан 768, зөрчилтэй 35
+Гүн 5: шалгасан 3072, зөрчилтэй 153
+Нийт шалгасан дараалал: 4095
+Зөрчилтэй дараалал: 196
+Хамгийн богино сөрөг жишээ: эхний бохь=1, дараалал=[insertCoin, turnCrank], зөрчсөн инвариант=[I3] (төгсгөлийн төлөв: state=SOLD_OUT, gumballs=0, hasCoin=true)
+```
+
+```
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+```
+
+Хамгийн богино сөрөг жишээ: эхний бохь = 1, дараалал = `insertCoin → turnCrank`, зөрчсөн инвариант: **I3**.
