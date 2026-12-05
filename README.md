@@ -99,3 +99,17 @@ Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
 ```
 
 Хамгийн богино сөрөг жишээ: эхний бохь = 1, дараалал = `insertCoin → turnCrank`, зөрчсөн инвариант: **I3**.
+
+## Хэсэг D: Засвар ба дахин баталгаажуулалт
+
+### D1: Регресс тест (засварын өмнө)
+
+Сөрөг жишээг `GumballMachineTest`-д энгийн JUnit тест болгосон: `regression_counterexample_n1_insertCoin_turnCrank` (эхний бохь = 1, `insertCoin → turnCrank`, дараа нь I1-I3-ийг шалгана).
+
+Үр дүн ([`results/mvn-test-regression-red.txt`](results/mvn-test-regression-red.txt)) — УЛААН:
+
+```
+Tests run: 17, Failures: 2, Errors: 0, Skipped: 0
+```
+
+Унасан тестүүд: `regression_counterexample_n1_insertCoin_turnCrank` (I3) ба `ready_turnCrank_lastOne_goesToSoldOut` (№8, `hasCoin`).

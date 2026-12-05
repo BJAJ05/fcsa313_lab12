@@ -154,4 +154,20 @@ class GumballMachineTest {
         assertFalse(soldOut.refill(-1));
         assertMachine(soldOut, State.SOLD_OUT, 0, 0, false);
     }
+
+    // Регресс
+    // эхний бохь=1, [insertCoin, turnCrank] -> I3 зөрчигдсөн
+
+    @Test
+    void regression_counterexample_n1_insertCoin_turnCrank() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertAll(
+                () -> assertTrue(m.getGumballs() >= 0, "I1: gumballs >= 0"),
+                () -> assertEquals(m.getState() == State.SOLD_OUT, m.getGumballs() == 0,
+                        "I2: state == SOLD_OUT <=> gumballs == 0"),
+                () -> assertEquals(m.getState() == State.READY, m.hasCoin(),
+                        "I3: hasCoin == true <=> state == READY"));
+    }
 }
