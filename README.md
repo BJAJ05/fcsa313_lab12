@@ -113,3 +113,45 @@ Tests run: 17, Failures: 2, Errors: 0, Skipped: 0
 ```
 
 Унасан тестүүд: `regression_counterexample_n1_insertCoin_turnCrank` (I3) ба `ready_turnCrank_lastOne_goesToSoldOut` (№8, `hasCoin`).
+
+### D2: Засвар
+
+`turnCrank()`-ийн SOLD_OUT салбарт `hasCoin = false` мартагдсан байсан:
+
+```diff
+@@ -60,8 +60,8 @@ public class GumballMachine {
+         if (state != State.READY) return false;
+         gumballs--;
+         dispensed++;
++        hasCoin = false;
+         if (gumballs > 0) {
+-            hasCoin = false;
+             state = State.IDLE;
+         } else {
+             state = State.SOLD_OUT;
+```
+
+Засварын дараах checker ([`results/checker-clean.txt`](results/checker-clean.txt)):
+
+```
+=== Bounded model checker: гүн 0..5, эхний бохь [0, 1, 3] ===
+Гүн 0: шалгасан 3, зөрчилтэй 0
+Гүн 1: шалгасан 12, зөрчилтэй 0
+Гүн 2: шалгасан 48, зөрчилтэй 0
+Гүн 3: шалгасан 192, зөрчилтэй 0
+Гүн 4: шалгасан 768, зөрчилтэй 0
+Гүн 5: шалгасан 3072, зөрчилтэй 0
+Нийт шалгасан дараалал: 4095
+Зөрчилтэй дараалал: 0
+Зөрчил олдсонгүй (гүн 5 хүртэл)
+```
+
+Бүх тест, регресс орно ([`results/mvn-test-final.txt`](results/mvn-test-final.txt)) — НОГООН:
+
+```
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0 -- in mn.edu.must.sqat.GumballMachineTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in mn.edu.must.sqat.ExplorerTest
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+```
+
+Регресс тест `regression_counterexample_n1_insertCoin_turnCrank`: улаан (D1) → ногоон (D2).
