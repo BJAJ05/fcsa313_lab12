@@ -1,27 +1,47 @@
 # Лаб 12 - B232270068 А.Баяржавхлан
 
+## Туршилтын орчин
+
+Java:
+```
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+```
+
+Maven:
+```
+Apache Maven 3.8.7
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.8.0-151-generic", arch: "amd64", family: "unix"
+```
+
+## Хэсэг A: FSM (Mermaid)
 
 ```mermaid
 stateDiagram-v2
     direction TB
-    [*] --> IDLE : new GumballMachine(n)[n > 0]
+    [*] --> IDLE : new GumballMachine(n) [n > 0]
     [*] --> SOLD_OUT : new GumballMachine(n) [n == 0]
 
     IDLE --> READY : insertCoin / hasCoin=true (true)
-    IDLE --> IDLE : ejectCoin (false)
-    IDLE --> IDLE : turnCrank (false)
+    IDLE --> IDLE : ejectCoin / үл тоомсорлоно (false)
+    IDLE --> IDLE : turnCrank / үл тоомсорлоно (false)
 
-    READY --> READY : insertCoin (false)
-    READY --> IDLE : ejectCoin (true)
-    READY --> IDLE : turnCrank [gumballs-1 > 0] (true)
-    READY --> SOLD_OUT : turnCrank [gumballs-1 == 0] (true)
+    READY --> READY : insertCoin / илүү зоосыг буцаана (false)
+    READY --> IDLE : ejectCoin / зоос буцаана, hasCoin=false (true)
+    READY --> IDLE : turnCrank [gumballs > 1] / бохь гаргана, hasCoin=false (true)
+    READY --> SOLD_OUT : turnCrank [gumballs == 1] / бохь гаргана, hasCoin=false (true)
 
-    SOLD_OUT --> SOLD_OUT : insertCoin (false)
-    SOLD_OUT --> SOLD_OUT : ejectCoin (false)
-    SOLD_OUT --> SOLD_OUT : turnCrank (false)
+    SOLD_OUT --> SOLD_OUT : insertCoin / зоосыг шууд буцаана (false)
+    SOLD_OUT --> SOLD_OUT : ejectCoin / үл тоомсорлоно (false)
+    SOLD_OUT --> SOLD_OUT : turnCrank / үл тоомсорлоно (false)
 
-    IDLE --> IDLE : refill(n > 0) [gumballs += n] (true)
-    READY --> READY : refill(n > 0) [gumballs += n] (true)
-    SOLD_OUT --> IDLE : refill(n > 0) [gumballs += n] (true)
-
+    IDLE --> IDLE : refill(n) [n > 0] / gumballs += n (true)
+    READY --> READY : refill(n) [n > 0] / gumballs += n (true)
+    SOLD_OUT --> IDLE : refill(n) [n > 0] / gumballs += n (true)
 ```
+
+Нэмэлт: `refill(n) [n <= 0]` — аль ч төлөвт `false` буцааж, юу ч өөрчлөгдөхгүй.
