@@ -45,3 +45,32 @@ stateDiagram-v2
 ```
 
 Нэмэлт: `refill(n) [n <= 0]` — аль ч төлөвт `false` буцааж, юу ч өөрчлөгдөхгүй.
+
+## Хэсэг B: Шилжилтийн хүснэгт ба тестүүд
+
+| №   | Эх төлөв | Event                 | Guard         | Очих төлөв  | Тестийн нэр                             |
+| --- | -------- | --------------------- | ------------- | ----------- | --------------------------------------- |
+| 0a  | \[*\]    | new GumballMachine(n) | n > 0         | IDLE        | `init_positive_goesToIdle`              |
+| 0b  | \[*\]    | new GumballMachine(n) | n == 0        | SOLD_OUT    | `init_zero_goesToSoldOut`               |
+| 1   | IDLE     | insertCoin            | -             | READY       | `idle_insertCoin_goesToReady`           |
+| 2   | IDLE     | ejectCoin             | -             | IDLE        | `idle_ejectCoin_isIgnored`              |
+| 3   | IDLE     | turnCrank             | -             | IDLE        | `idle_turnCrank_isIgnored`              |
+| 4   | IDLE     | refill(n)             | n > 0         | IDLE        | `idle_refill_staysIdle`                 |
+| 5   | READY    | insertCoin            | -             | READY       | `ready_insertCoin_isRejected`           |
+| 6   | READY    | ejectCoin             | -             | IDLE        | `ready_ejectCoin_goesToIdle`            |
+| 7   | READY    | turnCrank             | gumballs > 1  | IDLE        | `ready_turnCrank_manyLeft_goesToIdle`   |
+| 8   | READY    | turnCrank             | gumballs == 1 | SOLD_OUT    | `ready_turnCrank_lastOne_goesToSoldOut` |
+| 9   | READY    | refill(n)             | n > 0         | READY       | `ready_refill_staysReady`               |
+| 10  | SOLD_OUT | insertCoin            | -             | SOLD_OUT    | `soldOut_insertCoin_isRejected`         |
+| 11  | SOLD_OUT | ejectCoin             | -             | SOLD_OUT    | `soldOut_ejectCoin_isIgnored`           |
+| 12  | SOLD_OUT | turnCrank             | -             | SOLD_OUT    | `soldOut_turnCrank_isIgnored`           |
+| 13  | SOLD_OUT | refill(n)             | n > 0         | IDLE        | `soldOut_refill_goesToIdle`             |
+| +   | аль ч    | refill(n)             | n <= 0        | өөрчлөлтгүй | `refill_nonPositive_isIgnored`          |
+
+Үр дүн ([`results/mvn-test-B.txt`](results/mvn-test-B.txt)):
+
+```text
+Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
+```
+
+Улаан болсон тест: `ready_turnCrank_lastOne_goesToSoldOut` (№8) — `hasCoin` assert: `expected: <false> but was: <true>`.
