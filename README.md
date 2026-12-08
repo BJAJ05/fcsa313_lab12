@@ -18,6 +18,14 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "6.8.0-151-generic", arch: "amd64", family: "unix"
 ```
 
+OpenJDK 21 + Maven 3.8.7 орчинд ажиллуулахын тулд starter-ийн `pom.xml`-ийг зассан: `maven.compiler.release` 17 → 21, `maven-compiler-plugin` 3.13.0, `maven-resources-plugin` 3.3.1
+
+`results/` доторх бүх гаралтыг ANSI escape sequence-гүй байлгахын тулд `ansi2txt`-ээр дамжуулж хадгалсан:
+```bash
+mvn clean test 2>&1 | ansi2txt | tee results/mvn-test-B.txt
+mvn test -Dtest=ExplorerTest 2>&1 | ansi2txt | tee results/checker-bug.txt
+```
+
 ## Хэсэг A: FSM
 
 ```mermaid
